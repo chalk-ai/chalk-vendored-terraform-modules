@@ -13,4 +13,4 @@ output "chalk_secret_arns" {
 }
 ```
 
-Configure the AWS provider for the account and region where Chalk stores the secrets. The provider identity needs `secretsmanager:ListSecrets` and `secretsmanager:DescribeSecret`. The lookup requires a name beginning with `env-<environment_id>-` and exact matches for the `environment` and `chalk.ai/managed-by` tags. The output maps physical AWS names to ARNs. Logical Chalk secret IDs come from Chalk's environment secrets API.
+Configure the AWS provider for the account and region where Chalk stores the secrets. The provider identity needs `secretsmanager:ListSecrets`, `secretsmanager:DescribeSecret`, and `secretsmanager:GetResourcePolicy`. The lookup requires a name beginning with `env-<environment_id>-` and exact matches for the `environment` and `chalk.ai/managed-by` tags. The output maps physical AWS names to ARNs. Logical Chalk secret IDs come from Chalk's environment secrets API.
