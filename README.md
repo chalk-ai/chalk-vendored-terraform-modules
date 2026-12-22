@@ -8,10 +8,6 @@ Self-contained modules for deploying infrastructure components used by Chalk. Ea
 
 ## Available Modules
 
-### AWS Environment Secret References
-
-[Environment secret references](modules/aws/environment-secret-references) discovers exact AWS Secrets Manager ARNs for Chalk-managed environment secrets using metadata only.
-
 ### AWS IAM Modules
 
 #### Chalk Management Role (`modules/aws/chalk-management-role`)
@@ -174,6 +170,44 @@ output "secret_name" {
   value = module.chalk_online_store.online_store_secret
 }
 ```
+
+### AWS environment secret references
+
+Chalk-managed environment secrets in AWS Secrets Manager use an
+`env-<environment_id>-` name prefix. If a workload IAM policy needs exact AWS
+ARNs for these secrets, add the following metadata lookup to the workspace that
+owns the policy. It uses the configured AWS provider's account and region.
+
+```hcl
+variable "chalk_environment_id" {
+  type = string
+}
+
+data "aws_secretsmanager_secrets" "chalk_environment" {
+  filter {
+    name   = "name"
+    values = ["env-${var.chalk_environment_id}-"]
+  }
+}
+
+data "aws_secretsmanager_secret" "chalk_environment" {
+  for_each = data.aws_secretsmanager_secrets.chalk_environment.arns
+  arn      = each.value
+}
+
+output "chalk_environment_secret_arns" {
+  value = sort([
+    for arn, secret in data.aws_secretsmanager_secret.chalk_environment : arn
+    if lookup(secret.tags, "environment", "") == var.chalk_environment_id &&
+    lookup(secret.tags, "chalk.ai/managed-by", "") == "chalk"
+  ])
+}
+```
+
+The Terraform identity needs `secretsmanager:ListSecrets`,
+`secretsmanager:DescribeSecret`, and `secretsmanager:GetResourcePolicy`. The
+example does not fetch secret values. Review the resulting ARN list in the plan
+before using it to grant access.
 
 ### Valkey 9
 
