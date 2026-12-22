@@ -8,6 +8,10 @@ Self-contained modules for deploying infrastructure components used by Chalk. Ea
 
 ## Available Modules
 
+### AWS Environment Secret References
+
+[Environment secret references](modules/aws/environment-secret-references) discovers exact AWS Secrets Manager ARNs for Chalk-managed environment secrets using metadata only.
+
 ### AWS IAM Modules
 
 #### Chalk Management Role (`modules/aws/chalk-management-role`)
