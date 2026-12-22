@@ -54,6 +54,11 @@ output "valkey_endpoint_redis_secret_name" {
   value       = aws_secretsmanager_secret.valkey_endpoint_redis.name
 }
 
+output "valkey_endpoint_redis_secret_arn" {
+  description = "ARN of the secret containing the Redis-compatible endpoint connection string"
+  value       = aws_secretsmanager_secret.valkey_endpoint_redis.arn
+}
+
 # Cluster information outputs
 output "engine" {
   description = "Engine used by the cluster"
