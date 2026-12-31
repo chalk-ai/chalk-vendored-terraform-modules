@@ -12,8 +12,9 @@ Self-contained modules for deploying infrastructure components used by Chalk. Ea
 
 #### Chalk Workload Identity (`modules/aws/chalk-workload-identity`)
 
-Creates a Chalk OIDC provider and an IAM role trusted only by a selected Chalk
-environment. See [module documentation](modules/aws/chalk-workload-identity/README.md).
+Creates or reuses a Chalk OIDC provider and creates an IAM role for a single
+Chalk environment. Requires AWS provider `>= 5.81.0`.
+See [module documentation](modules/aws/chalk-workload-identity/README.md).
 
 #### Chalk Management Role (`modules/aws/chalk-management-role`)
 

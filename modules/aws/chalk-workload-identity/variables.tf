@@ -18,6 +18,13 @@ variable "issuer_url" {
   }
 }
 
+variable "existing_oidc_provider" {
+  description = "Existing IAM OIDC provider for issuer_url with sts.amazonaws.com in its client ID list. Omit to create one."
+  # The object can be known at plan time even when another module is still creating the ARN.
+  type    = object({ arn = string })
+  default = null
+}
+
 variable "role_name" {
   description = "Name of the IAM role assumed by the Chalk environment."
   type        = string
